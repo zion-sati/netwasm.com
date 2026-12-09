@@ -132,6 +132,7 @@ code, pre { font-family: var(--mono); }
   fill: var(--accent);
 }
 .site-header nav { display: flex; gap: clamp(18px, 2.8vw, 38px); }
+.site-header nav a, .header-actions .button { white-space: nowrap; }
 .site-header nav a, .footer-links a {
   color: var(--muted);
   font-size: 14px;
@@ -633,9 +634,16 @@ code, pre { font-family: var(--mono); }
 .showcase-cta { margin-top: clamp(80px, 10vw, 130px); margin-bottom: 40px; }
 .showcase-cta h2 { font-size: clamp(52px, 7.5vw, 96px); }
 
-footer { width: min(calc(100% - 40px), var(--max)); min-height: 150px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 30px; border-top: 1px solid var(--line); }
-footer > p { color: var(--muted); font-size: 13px; }
-.footer-links { display: flex; gap: 24px; }
+footer { width: min(calc(100% - 40px), var(--max)); min-height: 150px; margin: 0 auto; padding-block: 44px; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "brand links" "tagline links"; align-items: center; gap: 6px 64px; border-top: 1px solid var(--line); }
+footer > .brand { grid-area: brand; align-self: end; }
+footer > p { grid-area: tagline; align-self: start; margin: 0; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.footer-links { grid-area: links; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px 26px; }
+.footer-links a { white-space: nowrap; }
+
+@media (max-width: 1060px) {
+  .header-actions .github-star { width: 40px; padding: 0; }
+  .github-star span { display: none; }
+}
 
 @media (max-width: 900px) {
   .site-header nav { display: none; }
@@ -658,8 +666,8 @@ footer > p { color: var(--muted); font-size: 13px; }
   .guide-layout { grid-template-columns: 1fr; }
   .guide-toc { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 22px; border: 1px solid var(--line); border-radius: 12px; }
   .guide-toc strong { grid-column: 1 / -1; }
-  footer { grid-template-columns: 1fr auto; }
-  footer > p { display: none; }
+  footer { grid-template-columns: 1fr; grid-template-areas: "brand" "tagline" "links"; row-gap: 6px; }
+  .footer-links { margin-top: 22px; justify-content: flex-start; }
 }
 
 @media (max-width: 650px) {
