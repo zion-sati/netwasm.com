@@ -39,8 +39,9 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=dcc6c45891">
+    <link rel="stylesheet" href="styles.css?v=15b8e610a2">
     <script src="site.js" defer></script>
+    <script src="grid-race.js?v=972d012862" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -440,6 +441,19 @@
             <h2 id="built-with-title">Real projects.<br>Real speed.</h2>
           </div>
           <p>UI frameworks, component libraries, a game engine and Cloudflare Workers, written in C# and compiled with NetWasm.</p>
+        </div>
+
+        <div class="grid-race" data-grids="netwasm,aggrid,tanstack">
+          <div class="race-top">
+            <div class="race-tabs" role="tablist" aria-label="Scenario">
+              <button type="button" role="tab" aria-selected="true" data-mode="update">Update a sorted view</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="feed">Live feed</button>
+            </div>
+            <button type="button" class="race-replay">Replay</button>
+          </div>
+          <p class="race-caption">Update 1,000 of a million rows while the view is sorted by salary, so rows move. Each grid shows the change after its measured median time.</p>
+          <div class="race-lanes"></div>
+          <p class="race-note">A replay of the medians measured with Infinite Table's own grid benchmark: a million rows &times; 20 columns, Chrome 149 on an Apple M5 Pro. The grids themselves are not running here. <a href="https://github.com/ValdtechSSO/DnetNetWasmUI/blob/main/artifacts/grid-performance/infinite-table/report.md" target="_blank" rel="noopener noreferrer">Results ↗</a></p>
         </div>
 
         <div class="ecosystem-grid">

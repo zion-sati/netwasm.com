@@ -14,10 +14,10 @@ HTTP server, for example:
 python3 -m http.server 8080
 ```
 
-The CDN keeps `styles.css` for four hours, so every page links it with a content
-hash, `styles.css?v=<hash>`. When you change the stylesheet, put its new hash in
-every page's link:
+The CDN keeps `styles.css` and `grid-race.js` for four hours, so pages link them
+with a content hash, `styles.css?v=<hash>`. When you change one, put its new hash
+in every page that links it:
 
 ```sh
-shasum -a 256 styles.css | cut -c1-10
+shasum -a 256 styles.css grid-race.js | cut -c1-10
 ```
