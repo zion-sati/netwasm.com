@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b10" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+    <meta name="description" content="UI frameworks, component libraries, a game engine and Cloudflare Workers written in C# and compiled to WebAssembly with NetWasm, with the speedups they measure against popular JavaScript libraries.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Built with NetWasm">
+    <meta property="og:description" content="C# projects compiled to WebAssembly with NetWasm: data grids 10-90x faster than AG Grid and TanStack Table, a UI framework ahead of React and Vue, and Doom faster than Mono AOT.">
+    <meta property="og:url" content="https://www.netwasm.com/built-with/">
+    <meta property="og:image" content="https://www.netwasm.com/og-card-25691.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Built with NetWasm">
+    <meta name="twitter:description" content="C# projects compiled to WebAssembly with NetWasm: data grids 10-90x faster than AG Grid and TanStack Table, a UI framework ahead of React and Vue, and Doom faster than Mono AOT.">
+    <meta name="twitter:image" content="https://www.netwasm.com/og-card-25691.png">
+    <link rel="canonical" href="https://www.netwasm.com/built-with/">
+    <link rel="icon" href="../favicon-slanted.svg" type="image/svg+xml" sizes="any">
+    <link rel="icon" href="../favicon-slanted-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="../apple-touch-icon-slanted.png" sizes="180x180">
+    <title>Built with NetWasm</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Built with NetWasm",
+        "description": "C# projects compiled to WebAssembly with NetWasm.",
+        "url": "https://www.netwasm.com/built-with/",
+        "isPartOf": { "@id": "https://www.netwasm.com/#software" }
+      }
+    </script>
+    <link rel="stylesheet" href="../styles.css">
+    <script src="../site.js" defer></script>
+  </head>
+  <body class="showcase-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="../" aria-label="NetWasm home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M3.76 29.00 6.94 11.00 10.62 11.00 17.66 23.90 19.94 11.00 23.62 11.00 30.66 23.90 32.94 11.00 36.24 11.00 33.06 29.00 29.38 29.00 22.34 16.10 20.06 29.00 16.38 29.00 9.34 16.10 7.06 29.00Z"/></svg>
+        <span>NetWasm</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="../">Home</a>
+        <a href="../compile-csharp-to-webassembly/">Compile C# to Wasm</a>
+        <a href="./" aria-current="page">Built with</a>
+        <a href="https://github.com/zion-sati/NetWasm/blob/main/docs/index.md" target="_blank" rel="noopener noreferrer">Docs</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Change color theme" title="Change color theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.5A9 9 0 0 1 8.5 3.6 9 9 0 1 0 20.4 15.5Z"/></svg>
+        </button>
+        <a class="button button-small playground-link" href="https://playground.netwasm.com/" target="_blank" rel="noopener noreferrer"><i></i> Try it now <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="guide-hero showcase-hero">
+        <p class="section-kicker">Built with NetWasm</p>
+        <h1>C# that ships.<br><span>And outruns the JavaScript.</span></h1>
+        <p>UI frameworks, component libraries, a game engine and Cloudflare Workers, written in C# and compiled to WebAssembly with NetWasm. Several of them beat the JavaScript libraries people reach for first.</p>
+        <div class="guide-actions">
+          <a class="button button-primary" href="#ui-frameworks">See the projects</a>
+          <a class="button button-quiet" href="https://github.com/zion-sati/NetWasm/discussions/categories/show-and-tell" target="_blank" rel="noopener noreferrer">Show us yours <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <section class="showcase-highlights" aria-label="Highlights">
+        <a class="showcase-highlight" href="#dnet-netwasm">
+          <strong>10&ndash;90x</strong>
+          <span><b>faster sorted updates</b> than AG Grid, MUI X, TanStack Table and Infinite Table, on a million rows</span>
+        </a>
+        <a class="showcase-highlight" href="#blaizionw">
+          <strong>9&ndash;66x</strong>
+          <span><b>faster sorting</b> than six JavaScript grids, AG Grid and Handsontable among them, on a million rows</span>
+        </a>
+        <a class="showcase-highlight" href="#netwasm-ui">
+          <strong>18th</strong>
+          <span><b>of 187 UI frameworks</b> in js-framework-benchmark, ahead of every React, Vue, Svelte and Angular entry</span>
+        </a>
+        <a class="showcase-highlight" href="#doomsharp">
+          <strong>1.4x</strong>
+          <span><b>faster Doom frames</b> than Mono AOT, the engine behind Blazor WebAssembly AOT, from a 9x smaller download</span>
+        </a>
+      </section>
+
+      <section class="showcase-group" id="ui-frameworks" aria-labelledby="ui-frameworks-title">
+        <h2 id="ui-frameworks-title">UI frameworks</h2>
+        <div class="showcase-grid">
+          <article class="showcase-card" id="netwasm-ui">
+            <h3><a href="https://github.com/matengo/NetWasm.UI" target="_blank" rel="noopener noreferrer">NetWasm.UI</a></h3>
+            <p class="showcase-by">by Mattias Engman</p>
+            <p>A signal-driven UI framework for the browser in the style of Solid and Svelte. Components build their DOM once, and signals patch only the nodes that changed.</p>
+            <ul class="showcase-stats">
+              <li><strong>18th</strong><span>of 187 frameworks in js-framework-benchmark</span></li>
+              <li><strong>4x</strong><span>faster than Blazor WebAssembly</span></li>
+            </ul>
+            <p class="showcase-note">Within 10% of hand-written JavaScript and ahead of every Vue, SolidJS, Svelte, Angular, React and Rust UI entry. <a href="https://krausest.github.io/js-framework-benchmark/current.html" target="_blank" rel="noopener noreferrer">Results of December 6, 2026 ↗</a></p>
+            <div class="showcase-links">
+              <a class="button button-small button-primary" href="https://matengo.github.io/NetWasm.UI/" target="_blank" rel="noopener noreferrer">Website <span aria-hidden="true">↗</span></a>
+              <a class="button button-small button-quiet" href="https://github.com/matengo/NetWasm.UI" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="showcase-card" id="netwasm-imgui">
+            <h3><a href="https://github.com/jburman/NetWasm.IMGUI" target="_blank" rel="noopener noreferrer">NetWasm.IMGUI</a></h3>
+            <p class="showcase-by">by Jeremy Burman</p>
+            <p>Immediate-mode UI for C# that draws with WebGPU, with a Canvas 2D fallback: flex layout, text, input and widgets.</p>
+            <ul class="showcase-stats">
+              <li><strong>1</strong><span>JavaScript call per frame sends all of its drawing to the GPU</span></li>
+            </ul>
+            <p class="showcase-note">Its live samples include a Notepad clone, Space Invaders and DoomSharp.</p>
+            <div class="showcase-links">
+              <a class="button button-small button-primary" href="https://ambitious-mud-0ec34900f.8.azurestaticapps.net/" target="_blank" rel="noopener noreferrer">Live samples <span aria-hidden="true">↗</span></a>
+              <a class="button button-small button-quiet" href="https://github.com/jburman/NetWasm.IMGUI" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="showcase-card" id="fui-cs">
+            <h3><a href="https://github.com/zion-sati/fui-cs" target="_blank" rel="noopener noreferrer">FUI-CS</a></h3>
+            <p class="showcase-by">by EffinDOM</p>
+            <p>The C# SDK for EffinDOM's retained-mode canvas UI. Every route of its live demo is C# compiled to WebAssembly with NetWasm.</p>
+            <div class="showcase-links">
+              <a class="button button-small button-primary" href="https://fui-cs-demo.effindom.dev/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+              <a class="button button-small button-quiet" href="https://github.com/zion-sati/fui-cs" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="showcase-group" id="component-libraries" aria-labelledby="component-libraries-title">
+        <h2 id="component-libraries-title">Component libraries</h2>
+        <div class="showcase-grid">
+          <article class="showcase-card" id="dnet-netwasm">
+            <h3><a href="https://github.com/ValdtechSSO/DnetNetWasmUI" target="_blank" rel="noopener noreferrer">Dnet.NetWasm</a></h3>
+            <p class="showcase-by">by Datalnet</p>
+            <p>Datalnet's <a href="https://github.com/ValdtechSSO/DnetBlazor" target="_blank" rel="noopener noreferrer">Dnet.Blazor</a> components on NetWasm.UI, with no Blazor runtime: forms, overlays, date and time pickers, a tree, an admin layout, a data grid and an image editor, with themes. In preview.</p>
+            <ul class="showcase-stats">
+              <li><strong>10&ndash;90x</strong><span>faster updates to a sorted view</span></li>
+              <li><strong>4&ndash;13x</strong><span>faster sorting</span></li>
+              <li><strong>2.5&ndash;9x</strong><span>faster first render</span></li>
+              <li><strong>120 fps</strong><span>on a live feed, 4&ndash;21x their frame rate</span></li>
+            </ul>
+            <p class="showcase-note">Its data grid against Infinite Table, AG Grid, MUI X and TanStack Table on Infinite Table's own benchmark, with a million rows and 20 columns. <a href="https://github.com/ValdtechSSO/DnetNetWasmUI/blob/main/artifacts/grid-performance/infinite-table/report.md" target="_blank" rel="noopener noreferrer">Results of December 8, 2026 ↗</a></p>
+            <div class="showcase-links">
+              <a class="button button-small button-primary" href="https://www.datalnet.com/netwasm/" target="_blank" rel="noopener noreferrer">Showcase <span aria-hidden="true">↗</span></a>
+              <a class="button button-small button-quiet" href="https://github.com/ValdtechSSO/DnetNetWasmUI" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="showcase-card" id="blaizionw">
+            <h3><a href="https://github.com/james-j-li/blaizio-netwasm" target="_blank" rel="noopener noreferrer">BlaizioNw</a></h3>
+            <p class="showcase-by">by James Li</p>
+            <p>The <a href="https://github.com/blaizio/blaizio" target="_blank" rel="noopener noreferrer">Blaizio</a> Blazor component library on NetWasm.UI, with no Blazor or Razor runtime: 77 components, a data grid for a million rows, a chart for 10 million points and a scheduler.</p>
+            <ul class="showcase-stats">
+              <li><strong>9&ndash;66x</strong><span>faster sorting, a million rows</span></li>
+              <li><strong>11&ndash;68x</strong><span>faster filtering, a million rows</span></li>
+              <li><strong>1.5&ndash;11x</strong><span>faster first draw of 10 million points</span></li>
+              <li><strong>77</strong><span>components, on NuGet</span></li>
+            </ul>
+            <p class="showcase-note">BzDataGrid against AG Grid, TanStack Table, Handsontable, Glide Data Grid, RevoGrid and Tabulator; BzPlot against uPlot, Chart.js and ECharts. <a href="https://github.com/james-j-li/blaizio-netwasm/blob/HEAD/bench/results/grid-2026-12-08.md" target="_blank" rel="noopener noreferrer">Grid results ↗</a> <a href="https://github.com/james-j-li/blaizio-netwasm/blob/HEAD/bench/results/plot-2026-12-08.md" target="_blank" rel="noopener noreferrer">Chart results ↗</a></p>
+            <div class="showcase-links">
+              <a class="button button-small button-primary" href="https://james-j-li.github.io/blaizio-netwasm/" target="_blank" rel="noopener noreferrer">Showcase <span aria-hidden="true">↗</span></a>
+              <a class="button button-small button-quiet" href="https://github.com/james-j-li/blaizio-netwasm" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="showcase-pair">
+        <section class="showcase-group" id="games" aria-labelledby="games-title">
+          <h2 id="games-title">Games</h2>
+          <article class="showcase-card" id="doomsharp">
+            <h3><a href="https://github.com/davidfowl/doomsharp" target="_blank" rel="noopener noreferrer">DoomSharp</a></h3>
+            <p class="showcase-by">by David Fowler</p>
+            <p>A clean-room classic WAD game engine in C#, with a NetWasm browser build you can play.</p>
+            <ul class="showcase-stats">
+              <li><strong>1.4x</strong><span>faster frames than Mono AOT in the browser</span></li>
+              <li><strong>1.7x</strong><span>faster under Wasmtime</span></li>
+              <li><strong>9x</strong><span>smaller download</span></li>
+            </ul>
+            <p class="showcase-note">The same engine on Mono AOT, the runtime Blazor WebAssembly AOT uses. <a href="https://github.com/zion-sati/NetWasm/blob/main/docs/micro-benchmarks.md#doomsharp" target="_blank" rel="noopener noreferrer">Method and results ↗</a></p>
+            <div class="showcase-links">
+              <a class="button button-small button-primary" href="https://doom-sharp.netwasm.com/netwasm/" target="_blank" rel="noopener noreferrer">Play <span aria-hidden="true">↗</span></a>
+              <a class="button button-small button-quiet" href="https://github.com/zion-sati/doomsharp" target="_blank" rel="noopener noreferrer">NetWasm build <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </section>
+        <section class="showcase-group" id="cloud-and-edge" aria-labelledby="cloud-title">
+          <h2 id="cloud-title">Cloud and edge</h2>
+          <article class="showcase-card" id="sharpflare">
+            <h3><a href="https://github.com/sebastienros/SharpFlare" target="_blank" rel="noopener noreferrer">SharpFlare</a></h3>
+            <p class="showcase-by">by Sébastien Ros</p>
+            <p>Cloudflare Workers in C#. An MSBuild SDK and a source generator turn a <code>[Worker]</code> class into a Wrangler-ready bundle, with bindings for KV, R2, D1, Queues, Durable Objects and the rest of the platform.</p>
+            <ul class="showcase-stats">
+              <li><strong>55 KB</strong><span>gzipped, for the smallest worker</span></li>
+            </ul>
+            <div class="showcase-links">
+              <a class="button button-small button-primary" href="https://sebastienros.github.io/SharpFlare/" target="_blank" rel="noopener noreferrer">Docs <span aria-hidden="true">↗</span></a>
+              <a class="button button-small button-quiet" href="https://github.com/sebastienros/SharpFlare" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <section class="final-cta section showcase-cta">
+        <div class="final-grid" aria-hidden="true"></div>
+        <p class="section-kicker">Built something?</p>
+        <h2>Your project.<br><span>On this page.</span></h2>
+        <p>Show it in GitHub Discussions and we'll add it here. New to NetWasm? Compile your first C# to WebAssembly in the browser, no install.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/zion-sati/NetWasm/discussions/categories/show-and-tell" target="_blank" rel="noopener noreferrer">Show and tell <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="https://playground.netwasm.com/" target="_blank" rel="noopener noreferrer">Try NetWasm now <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="../" aria-label="NetWasm home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M3.76 29.00 6.94 11.00 10.62 11.00 17.66 23.90 19.94 11.00 23.62 11.00 30.66 23.90 32.94 11.00 36.24 11.00 33.06 29.00 29.38 29.00 22.34 16.10 20.06 29.00 16.38 29.00 9.34 16.10 7.06 29.00Z"/></svg><span>NetWasm</span></a>
+      <p>C# at native Wasm size.</p>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../compile-csharp-to-webassembly/">Compile C# to WebAssembly</a>
+        <a href="../micro-benchmarks/">Micro-benchmarks</a>
+        <a href="https://github.com/zion-sati/NetWasm" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>
