@@ -13,3 +13,11 @@ HTTP server, for example:
 ```sh
 python3 -m http.server 8080
 ```
+
+The CDN keeps `styles.css` for four hours, so every page links it with a content
+hash, `styles.css?v=<hash>`. When you change the stylesheet, put its new hash in
+every page's link:
+
+```sh
+shasum -a 256 styles.css | cut -c1-10
+```
