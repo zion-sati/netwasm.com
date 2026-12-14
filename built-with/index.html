@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#080b10" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
-    <meta name="description" content="UI frameworks, component libraries, a game engine and Cloudflare Workers written in C# and compiled to WebAssembly with NetWasm, with the speedups they measure against popular JavaScript libraries.">
+    <meta name="description" content="UI frameworks, component libraries, a game engine, Cloudflare Workers and event-sourcing projections written in C# and compiled to WebAssembly with NetWasm, with the speedups they measure against popular JavaScript libraries.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Built with NetWasm">
     <meta property="og:description" content="C# projects compiled to WebAssembly with NetWasm: data grids 10-90x faster than AG Grid and TanStack Table, a UI framework ahead of React and Vue, and Doom faster than Mono AOT.">
@@ -214,6 +214,19 @@
             <div class="showcase-links">
               <a class="button button-small button-primary" href="https://sebastienros.github.io/SharpFlare/" target="_blank" rel="noopener noreferrer">Docs <span aria-hidden="true">↗</span></a>
               <a class="button button-small button-quiet" href="https://github.com/sebastienros/SharpFlare" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </section>
+        <section class="showcase-group" id="event-sourcing" aria-labelledby="event-sourcing-title">
+          <h2 id="event-sourcing-title">Event sourcing</h2>
+          <article class="showcase-card" id="sekiban-wasm-runtime">
+            <h3><a href="https://github.com/J-Tech-Japan/SekibanWasmRuntime" target="_blank" rel="noopener noreferrer">SekibanWasmRuntime</a></h3>
+            <p class="showcase-by">by J-Tech Japan</p>
+            <p>Runs <a href="https://github.com/J-Tech-Japan/Sekiban" target="_blank" rel="noopener noreferrer">Sekiban</a>'s event projections, the C# or Rust code that turns events into state, as Wasm modules in a Wasmtime sandbox inside a .NET host.</p>
+            <p>Its standalone C# build compiles projections with NetWasm by default, and <code>dotnet new sekiban-wasm</code> starts a NetWasm projection.</p>
+            <div class="showcase-links">
+              <a class="button button-small button-primary" href="https://github.com/J-Tech-Japan/SekibanWasmRuntime/blob/main/docs/quickstart.md#standalone-c-with-netwasm" target="_blank" rel="noopener noreferrer">Quickstart <span aria-hidden="true">↗</span></a>
+              <a class="button button-small button-quiet" href="https://github.com/J-Tech-Japan/SekibanWasmRuntime" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </article>
         </section>
