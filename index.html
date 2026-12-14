@@ -241,9 +241,9 @@
           </a>
         </div>
         <a class="comparison-chart" href="https://github.com/zion-sati/NetWasm/blob/main/docs/micro-benchmarks.md#doomsharp" target="_blank" rel="noopener noreferrer" aria-label="DoomSharp against Mono AOT: method and figures">
-          <img src="doomsharp-vs-mono-aot-1547.svg" width="960" height="600" alt="DoomSharp in headless Chromium on an Apple M1 Max: rendering 120 frames, warmed up, takes 1,628 ms with NetWasm and 2,314 ms with its Blazor WebAssembly build, which is Mono AOT; the page downloads 0.43 MiB with NetWasm and 4.03 MiB with Mono AOT at Brotli quality 11, not counting the game&rsquo;s WAD.">
+          <img src="doomsharp-vs-mono-aot-1547.svg" width="960" height="600" alt="DoomSharp in headless Chromium on an Apple M1 Max: rendering 120 frames, warmed up, takes 1,547 ms with NetWasm and 2,318 ms with its Blazor WebAssembly build, which is Mono AOT; the page downloads 0.43 MiB with NetWasm and 4.03 MiB with Mono AOT at Brotli quality 11, not counting the game&rsquo;s WAD.">
         </a>
-        <p class="comparison-note">On dotnet/performance&rsquo;s micro-benchmarks and NetWasm&rsquo;s own workloads, 2,391 cases, async ones included, NetWasm runs three times as fast as Mono AOT and at about the desktop JIT&rsquo;s speed (geometric means). <a href="micro-benchmarks/">See every case →</a></p>
+        <p class="comparison-note">On dotnet/performance&rsquo;s micro-benchmarks and NetWasm&rsquo;s own workloads, 2,391 cases, async ones included, NetWasm runs three times as fast as Mono AOT and at about the desktop JIT&rsquo;s speed (geometric means). The timing loop calls every case the same way on every runtime, so the figures compare the cases themselves, where an earlier loop&rsquo;s delegate call cost each runtime differently. <a href="micro-benchmarks/">See every case and how it was timed →</a></p>
       </section>
 
       <section class="feature-section section" aria-labelledby="gen-title">
