@@ -10,11 +10,11 @@
     <meta property="og:title" content="Call C# from JavaScript with NetWasm">
     <meta property="og:description" content="Publish C# [JSExport] methods as a typed JavaScript module that a page imports and calls directly.">
     <meta property="og:url" content="https://www.netwasm.com/guides/call-csharp-from-javascript/">
-    <meta property="og:image" content="https://www.netwasm.com/og-card-27015.png">
+    <meta property="og:image" content="https://www.netwasm.com/og-card-26700.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Call C# from JavaScript with NetWasm">
     <meta name="twitter:description" content="Publish C# [JSExport] methods as a typed JavaScript module that a page imports and calls directly.">
-    <meta name="twitter:image" content="https://www.netwasm.com/og-card-27015.png">
+    <meta name="twitter:image" content="https://www.netwasm.com/og-card-26700.png">
     <link rel="canonical" href="https://www.netwasm.com/guides/call-csharp-from-javascript/">
     <link rel="icon" href="../../favicon-slanted.svg" type="image/svg+xml" sizes="any">
     <link rel="icon" href="../../favicon-slanted-32.png" type="image/png" sizes="32x32">
@@ -116,11 +116,11 @@ public static partial class PageExports
               <pre id="module-project-code"><code>&lt;PropertyGroup&gt;
   &lt;OutputType&gt;JsModule&lt;/OutputType&gt;
   &lt;NetWasmJavaScriptHosts&gt;page&lt;/NetWasmJavaScriptHosts&gt;
-  &lt;TargetFramework&gt;netwasm0.1&lt;/TargetFramework&gt;
+  &lt;TargetFramework&gt;net10.0-netwasm&lt;/TargetFramework&gt;
   &lt;Nullable&gt;enable&lt;/Nullable&gt;
 &lt;/PropertyGroup&gt;</code></pre>
             </div>
-            <p>Publishing writes a static site to <code>bin/Release/netwasm0.1/publish</code>. It contains the sample <code>index.html</code> and <code>app.mjs</code>, the module <code>browser/Greeter.mjs</code>, and its TypeScript declarations in <code>browser/Greeter.d.mts</code>.</p>
+            <p>Publishing writes a static site to <code>bin/Release/net10.0-netwasm/publish</code>. It contains the sample <code>index.html</code> and <code>app.mjs</code>, the module <code>browser/Greeter.mjs</code>, and its TypeScript declarations in <code>browser/Greeter.d.mts</code>.</p>
           </section>
 
           <section id="call">
