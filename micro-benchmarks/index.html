@@ -130,7 +130,8 @@ th { font-size: 12px; font-weight: 500; color: var(--muted); text-transform: upp
     <div><b>Desktop:</b> .NET 11 (11.0.1) JIT with tiering off (optimized code from the start), with runtime async on for the benchmarks' own async methods, as NetWasm compiles them.</div>
     <div><b>Host:</b> Apple M1 Max, macOS 27.2.1. Every runtime timed all 2,391 cases; the geometric means leave out the twelve &Dagger; cases.</div>
     <div><b>&Dagger; NetWasm:</b> Twelve cases never use what they compute, and NetWasm removes some or all of the work they time, where desktop .NET does it. They are marked &Dagger; and left out of both means, which would otherwise be 0.313 of Mono AOT&rsquo;s time and 0.948 of desktop&rsquo;s overall instead of 0.311 and 0.959. Ten are the <code>IfStatements</code> cases, whose calls to methods that only compute go. The other two are <code>LowLevelPerf</code>&rsquo;s <code>NewDelegateClassEmpty</code> cases, which create a delegate in a loop and drop it: NetWasm times an empty loop of about 3 ns. <code>PerfLabTests.LowLevelPerfKept</code> times the same delegates kept in an array.</div>
-    <div><b>&dagger; Mono AOT:</b> Mono AOT&rsquo;s LLVM removes the work of the same two <code>NewDelegateClassEmpty</code> cases, and times an empty loop of about 6 ns; desktop .NET runs the loops. <code>Benchstone.BenchF</code>'s <code>NewtE</code>, <code>Trap</code> and <code>Simpsn</code> fold every iteration's result into the value they return, so every runtime does their work.</div>
+    <div><b>&dagger; Mono AOT:</b> Mono AOT&rsquo;s LLVM removes some or all of the work of the same twelve cases; for the two <code>NewDelegateClassEmpty</code> cases it times an empty loop of about 6 ns. Desktop .NET does the work of all twelve. <code>Benchstone.BenchF</code>'s <code>NewtE</code>, <code>Trap</code> and <code>Simpsn</code> fold every iteration's result into the value they return, so every runtime does their work.</div>
+    <div><b>Repeated work:</b> Some other cases repeat one operation on the same values and use its result. <code>StoreBlock.LocalAddress</code>, for example, makes the same small copy or fill 100 times. NetWasm can do such an operation once instead, and in some of these cases Mono AOT does too. The result is used, so these cases carry no mark and count in both means.</div>
   </section>
 
   <section class="panel">
@@ -146,7 +147,7 @@ th { font-size: 12px; font-weight: 500; color: var(--muted); text-transform: upp
         <option value="fastdesk">Faster than desktop</option>
         <option value="missing">Not timed by every runtime</option>
         <option value="netwasmremoved">&Dagger; NetWasm removed work</option>
-        <option value="monoremoved">&dagger; Mono AOT deleted the work</option>
+        <option value="monoremoved">&dagger; Mono AOT removed work</option>
       </select>
       <div class="view" role="group" aria-label="Ratio view">
         <button type="button" id="view-words" data-view="words" aria-pressed="true">&times; faster or slower</button>
@@ -183,13 +184,13 @@ const FAMILIES = [
 ];
 const familyOf = c => (FAMILIES.find(([, m]) => m(c)) || ['Other'])[0];
 const ratio = (a, b) => a > 0 && b > 0 ? a / b : null;
-const REMOVED = new Set(["PerfLabTests.LowLevelPerf.NewDelegateClassEmptyInstanceFn()", "PerfLabTests.LowLevelPerf.NewDelegateClassEmptyStaticFn()"]);
+const REMOVED = new Set(["IfStatements.IfStatements.Single()", "IfStatements.IfStatements.And()", "IfStatements.IfStatements.AndAnd()", "IfStatements.IfStatements.AndAndAnd()", "IfStatements.IfStatements.Or()", "IfStatements.IfStatements.OrOr()", "IfStatements.IfStatements.AndOr()", "IfStatements.IfStatements.SingleArray()", "IfStatements.IfStatements.AndArray()", "IfStatements.IfStatements.OrArray()", "PerfLabTests.LowLevelPerf.NewDelegateClassEmptyInstanceFn()", "PerfLabTests.LowLevelPerf.NewDelegateClassEmptyStaticFn()"]);
 const NETWASM_REMOVED = new Set(["IfStatements.IfStatements.Single()", "IfStatements.IfStatements.And()", "IfStatements.IfStatements.AndAnd()", "IfStatements.IfStatements.AndAndAnd()", "IfStatements.IfStatements.Or()", "IfStatements.IfStatements.OrOr()", "IfStatements.IfStatements.AndOr()", "IfStatements.IfStatements.SingleArray()", "IfStatements.IfStatements.AndArray()", "IfStatements.IfStatements.OrArray()", "PerfLabTests.LowLevelPerf.NewDelegateClassEmptyInstanceFn()", "PerfLabTests.LowLevelPerf.NewDelegateClassEmptyStaticFn()"]);
 const rows = DATA.map(([c, n, m, d, b]) => {
   const ok = n > 0 && m > 0 && d > 0;
   return { c, n, m, d, b, f: familyOf(c), x: REMOVED.has(c), w: NETWASM_REMOVED.has(c), rm: ok ? n / m : null, rd: ok ? n / d : null, rb: ratio(n, b) };
 });
-const dagger = '<span class="dagger" title="Mono AOT deleted this benchmark\'s work: its results are never used">&dagger;</span>';
+const dagger = '<span class="dagger" title="Mono AOT removes some or all of this benchmark\'s work: its results are never used">&dagger;</span>';
 const ddagger = '<span class="dagger" title="NetWasm removes some or all of this benchmark\'s work: its results are never used">&Dagger;</span>';
 const gm = xs => xs.length ? Math.exp(xs.reduce((s, x) => s + Math.log(x), 0) / xs.length) : null;
 const fmtNs = x => x == null ? '' : x >= 1000 ? Math.round(x).toLocaleString('en-US') : x.toFixed(1);
